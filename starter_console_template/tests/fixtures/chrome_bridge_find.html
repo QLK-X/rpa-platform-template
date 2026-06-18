@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chrome Bridge Find Fixture</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button, input, select, [role="button"] {
+      display: block;
+      width: 240px;
+      min-height: 32px;
+      margin: 10px 0;
+    }
+    iframe { width: 420px; height: 160px; border: 1px solid #999; }
+    .spacer { height: 1800px; }
+  </style>
+</head>
+<body>
+  <button id="unique-export" type="button">Export report</button>
+  <button class="duplicate-action" type="button">Duplicate action</button>
+  <button class="duplicate-action" type="button">Duplicate action</button>
+  <div
+    role="button"
+    aria-label="Custom action"
+    data-testid="custom-action"
+  >Custom action</div>
+  <input
+    id="search-box"
+    name="keyword"
+    type="text"
+    aria-label="Search keyword"
+    placeholder="Enter keyword"
+  >
+  <select id="country-select">
+    <option value="">Choose country</option>
+    <option value="uk">United Kingdom</option>
+    <option value="de">Germany</option>
+  </select>
+  <button id="event-target" type="button">Event target</button>
+  <a href="/reports" data-cy="reports-link">Reports</a>
+  <div id="shadow-host"></div>
+  <iframe
+    id="child-frame"
+    srcdoc="<!doctype html><html><body><button id='frame-button'>Frame action</button></body></html>"
+  ></iframe>
+  <div class="spacer"></div>
+  <button id="bottom-action" type="button">Bottom action</button>
+  <script>
+    document.querySelector("#unique-export").addEventListener("click", () => {
+      document.body.dataset.clicked = "yes";
+    });
+    document.querySelector("#unique-export").addEventListener("mouseenter", () => {
+      document.body.dataset.hovered = "yes";
+    });
+    const eventTarget = document.querySelector("#event-target");
+    eventTarget.addEventListener("keydown", (event) => {
+      document.body.dataset.key = event.key;
+    });
+    eventTarget.addEventListener("click", (event) => {
+      document.body.dataset.trustedClick = String(event.isTrusted);
+    });
+    eventTarget.addEventListener("dblclick", () => {
+      document.body.dataset.doubleClicked = "yes";
+    });
+    eventTarget.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      document.body.dataset.contextMenu = "yes";
+    });
+    document.querySelector("#country-select").addEventListener("change", (event) => {
+      document.body.dataset.selected = event.target.value;
+    });
+
+    const shadowRoot = document.querySelector("#shadow-host").attachShadow({ mode: "open" });
+    shadowRoot.innerHTML = `
+      <style>button { width: 240px; min-height: 32px; }</style>
+      <button id="shadow-action" data-testid="shadow-action">Shadow action</button>
+    `;
+
+    setTimeout(() => {
+      const delayed = document.createElement("button");
+      delayed.id = "delayed-action";
+      delayed.textContent = "Delayed action";
+      document.body.insertBefore(delayed, document.querySelector(".spacer"));
+    }, 150);
+  </script>
+</body>
+</html>

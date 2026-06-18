@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "RPA Chrome Bridge",
+  "version": "0.2.0",
+  "description": "Bridge normal Chrome pages to the local RPA platform without remote debugging.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "webNavigation",
+    "debugger"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:16880/*",
+    "http://localhost:16880/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "RPA Chrome Bridge"
+  }
+}
